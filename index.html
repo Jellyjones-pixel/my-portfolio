@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>John Mbithi | IT Audit & Risk Analytics Professional</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --secondary: #7c3aed;
+            --accent: #06b6d4;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --dark: #0f172a;
+            --darker: #020617;
+            --light: #f8fafc;
+            --gray: #94a3b8;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+            color: #e2e8f0;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        /* Premium gradient backgrounds */
+        .gradient-bg {
+            background: radial-gradient(circle at 10% 30%, rgba(37, 99, 235, 0.15) 0%, transparent 30%),
+                        radial-gradient(circle at 90% 70%, rgba(124, 58, 237, 0.15) 0%, transparent 35%),
+                        linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        }
+        
+        /* Glass morphism cards */
+        .glass-card {
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(37, 99, 235, 0.2);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px -15px rgba(0, 0, 0, 0.5);
+            transition: all 0.3s ease;
+        }
+        
+        .glass-card:hover {
+            border-color: rgba(37, 99, 235, 0.5);
+            box-shadow: 0 20px 40px -15px rgba(37, 99, 235, 0.3);
+            transform: translateY(-5px);
+            background: rgba(15, 23, 42, 0.8);
+        }
+        
+        /* Professional skill badges */
+        .skill-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.5rem 1rem;
+            margin: 0.25rem;
+            background: linear-gradient(145deg, #1e293b, #0f172a);
+            border: 1px solid #334155;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #e2e8f0;
+            transition: all 0.2s ease;
+        }
+        
+        .skill-badge:hover {
+            border-color: #3b82f6;
+            color: white;
+            background: linear-gradient(145deg, #2563eb, #1e40af);
+            transform: scale(1.05);
+        }
+        
+        .skill-badge i {
+            margin-right: 0.5rem;
+            font-size: 0.9rem;
+        }
+        
+        /* Timeline styling */
+        .timeline-item {
+            position: relative;
+            padding-left: 2rem;
+            border-left: 3px solid;
+            border-image: linear-gradient(to bottom, #3b82f6, #8b5cf6) 1;
+            margin-bottom: 2rem;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -0.5rem;
+            top: 0;
+            width: 1rem;
+            height: 1rem;
+            background: linear-gradient(145deg, #3b82f6, #8b5cf6);
+            border-radius: 50%;
+            border: 2px solid #0f172a;
+        }
+        
+        /* Progress bars */
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #1e293b;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 0.5rem 0;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+            transition: width 1s ease;
+            position: relative;
+        }
+        
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 5px;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+        
+        /* Certification cards */
+        .cert-card {
+            background: linear-gradient(145deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.9));
+            border-left: 4px solid;
+            border-image: linear-gradient(to bottom, #3b82f6, #8b5cf6) 1;
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .cert-card:hover {
+            transform: translateX(5px);
+            box-shadow: -5px 5px 20px rgba(37, 99, 235, 0.2);
+        }
+        
+        /* Stats cards */
+        .stat-card {
+            background: linear-gradient(145deg, #1e293b, #0f172a);
+            border: 1px solid #334155;
+            border-radius: 16px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            border-color: #3b82f6;
+            transform: scale(1.02);
+        }
+        
+        /* Section headers */
+        .section-header {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #60a5fa, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-header::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+            border-radius: 2px;
+        }
+        
+        /* Code typography */
+        .code-font {
+            font-family: 'JetBrains Mono', monospace;
+            color: #94a3b8;
+        }
+        
+        /* Animated gradient border */
+        .gradient-border {
+            position: relative;
+            border-radius: 20px;
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(10px);
+        }
+        
+        .gradient-border::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #3b82f6, #8b5cf6, #06b6d4, #3b82f6);
+            border-radius: 22px;
+            z-index: -1;
+            animation: borderRotate 4s linear infinite;
+            opacity: 0.5;
+        }
+        
+        @keyframes borderRotate {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+        
+        /* Contact form */
+        .form-input {
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 0.75rem 1rem;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .form-input:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+            outline: none;
+            background: rgba(30, 41, 59, 1);
+        }
+        
+        /* Matrix background effect */
+        .matrix-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.05;
+            pointer-events: none;
+        }
+        
+        /* Mobile menu */
+        .mobile-menu {
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, #3b82f6, #8b5cf6);
+            border-radius: 5px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(to bottom, #2563eb, #7c3aed);
+        }
+    </style>
+</head>
+<body class="gradient-bg">
+    <!-- Matrix Background -->
+    <canvas id="matrixCanvas" class="matrix-bg"></canvas>
+    
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 w-full z-50 bg-[#0f172a]/90 backdrop-blur-md border-b border-[#334155]">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
+                        <span class="text-white font-bold text-xl">JM</span>
+                    </div>
+                    <div>
+                        <h1 class="text-white font-bold text-lg">John Mbithi</h1>
+                        <p class="text-xs text-gray-400">IT Audit & Risk Analytics</p>
+                    </div>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#about" class="text-gray-300 hover:text-blue-400 transition font-medium">About</a>
+                    <a href="#experience" class="text-gray-300 hover:text-blue-400 transition font-medium">Experience</a>
+                    <a href="#certifications" class="text-gray-300 hover:text-blue-400 transition font-medium">Certifications</a>
+                    <a href="#skills" class="text-gray-300 hover:text-blue-400 transition font-medium">Skills</a>
+                    <a href="#contact" class="text-gray-300 hover:text-blue-400 transition font-medium">Contact</a>
+                    <a href="https://john-mbithiportfolio.vercel.app/" target="_blank" class="bg-gradient-to-r from-blue-500 to-purple-600 text-white px-5 py-2 rounded-full text-sm font-semibold hover:opacity-90 transition shadow-lg shadow-blue-500/25">
+                        Portfolio <i class="fas fa-external-link-alt ml-2 text-xs"></i>
+                    </a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button id="menuBtn" class="md:hidden text-gray-300 hover:text-white text-2xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="mobile-menu fixed top-0 left-0 w-64 h-full bg-[#0f172a]/95 backdrop-blur-xl border-r border-[#334155] p-6 hidden">
+            <div class="flex justify-between items-center mb-8">
+                <div class="flex items-center space-x-2">
+                    <div class="w-8 h-8 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
+                        <span class="text-white font-bold text-sm">JM</span>
+                    </div>
+                    <span class="text-white font-semibold">John Mbithi</span>
+                </div>
+                <button id="closeMenuBtn" class="text-gray-400 hover:text-white text-2xl">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="flex flex-col space-y-6">
+                <a href="#about" class="text-gray-300 hover:text-blue-400 transition font-medium text-lg">About</a>
+                <a href="#experience" class="text-gray-300 hover:text-blue-400 transition font-medium text-lg">Experience</a>
+                <a href="#certifications" class="text-gray-300 hover:text-blue-400 transition font-medium text-lg">Certifications</a>
+                <a href="#skills" class="text-gray-300 hover:text-blue-400 transition font-medium text-lg">Skills</a>
+                <a href="#contact" class="text-gray-300 hover:text-blue-400 transition font-medium text-lg">Contact</a>
+                <a href="https://john-mbithiportfolio.vercel.app/" target="_blank" class="bg-gradient-to-r from-blue-500 to-purple-600 text-white px-5 py-2 rounded-full text-sm font-semibold text-center mt-4">
+                    View Portfolio
+                </a>
+            </div>
+        </div>
+    </nav>
+    
+    <main class="container mx-auto px-6 pt-32 pb-16 max-w-7xl relative z-10">
+        <!-- Hero Section -->
+        <section class="flex flex-col md:flex-row items-center gap-12 mb-20">
+            <div class="md:w-1/3 flex justify-center">
+                <div class="gradient-border p-1 rounded-full">
+                    <div class="w-56 h-56 rounded-full overflow-hidden border-4 border-[#1e293b]">
+                        <img src="./profile.jpg" alt="John Mbithi" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+            <div class="md:w-2/3">
+                <div class="inline-flex items-center px-4 py-2 bg-[#1e293b] rounded-full border border-[#334155] mb-4">
+                    <span class="w-2 h-2 bg-green-500 rounded-full mr-2 animate-pulse"></span>
+                    <span class="text-sm text-gray-300">Available for Audit & Risk Consulting</span>
+                </div>
+                <h1 class="text-4xl md:text-5xl font-bold text-white mb-4 font-['Space_Grotesk']">
+                    IT Audit &<br>
+                    <span class="bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
+                        Risk Analytics
+                    </span>
+                </h1>
+                <p class="text-xl text-gray-400 mb-6 leading-relaxed">
+                    Detail-oriented IT and banking professional with 3+ years' experience in digital banking operations, 
+                    <span class="text-blue-400 font-semibold">data analytics</span>, and 
+                    <span class="text-purple-400 font-semibold">IT-dependent controls</span> within regulated financial services.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#contact" class="bg-gradient-to-r from-blue-500 to-purple-600 text-white px-6 py-3 rounded-full font-semibold hover:opacity-90 transition shadow-lg shadow-blue-500/30">
+                        <i class="fas fa-paper-plane mr-2"></i>Connect With Me
+                    </a>
+                    <a href="https://www.linkedin.com/in/john-mbithi-1b8223202/" target="_blank" class="bg-[#1e293b] text-white px-6 py-3 rounded-full font-semibold hover:bg-[#2d3a4f] transition border border-[#334155]">
+                        <i class="fab fa-linkedin mr-2"></i>LinkedIn
+                    </a>
+                    <a href="https://github.com/Jellyjones-pixel" target="_blank" class="bg-[#1e293b] text-white px-6 py-3 rounded-full font-semibold hover:bg-[#2d3a4f] transition border border-[#334155]">
+                        <i class="fab fa-github mr-2"></i>GitHub
+                    </a>
+                </div>
+                <div class="flex items-center gap-6 mt-8 text-gray-400">
+                    <div><i class="fas fa-map-marker-alt text-blue-400 mr-2"></i>Nairobi, Kenya</div>
+                    <div><i class="fas fa-envelope text-purple-400 mr-2"></i>johnmbithimutave@gmail.com</div>
+                    <div><i class="fas fa-phone-alt text-pink-400 mr-2"></i>+254 703 333 089</div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Stats Section -->
+        <section class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-20">
+            <div class="stat-card">
+                <div class="text-3xl font-bold text-white mb-2">3+</div>
+                <div class="text-sm text-gray-400">Years Experience</div>
+                <div class="text-xs text-blue-400 mt-2">Banking & IT Audit</div>
+            </div>
+            <div class="stat-card">
+                <div class="text-3xl font-bold text-white mb-2">15+</div>
+                <div class="text-sm text-gray-400">Certifications</div>
+                <div class="text-xs text-purple-400 mt-2">Professional Credentials</div>
+            </div>
+            <div class="stat-card">
+                <div class="text-3xl font-bold text-white mb-2">5+</div>
+                <div class="text-sm text-gray-400">IT Frameworks</div>
+                <div class="text-xs text-pink-400 mt-2">ISO 27000, COBIT, ITIL</div>
+            </div>
+            <div class="stat-card">
+                <div class="text-3xl font-bold text-white mb-2">BSc</div>
+                <div class="text-sm text-gray-400">Applied Computing</div>
+                <div class="text-xs text-green-400 mt-2">Forensics Specialization</div>
+            </div>
+        </section>
+        
+        <!-- About Section -->
+        <section id="about" class="mb-20 scroll-mt-24">
+            <h2 class="section-header">About Me</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="md:col-span-2">
+                    <div class="glass-card p-8">
+                        <p class="text-lg text-gray-300 mb-6 leading-relaxed">
+                            I'm an <span class="text-blue-400 font-semibold">Relationship Officer professional</span> with a strong foundation in 
+                            <span class="text-purple-400 font-semibold">banking operations, cybersecurity, and data analytics</span>. My experience spans 
+                            digital banking, Data analytics, IT controls evaluation, and technical operations management in regulated financial environments.
+                        </p>
+                        <p class="text-gray-400 mb-6 leading-relaxed">
+                            Currently pursuing a <span class="text-white font-semibold">Master's in Data Science</span> at the Open University of Kenya, I specialize 
+                            in bridging the gap between technical systems and business controls. My goal is to become a 
+                            <span class="text-white font-semibold">Senior Information Systems Audit Analyst</span>, driving digital transformation and strengthening 
+                            risk controls in the financial sector.
+                        </p>
+                        
+                        <!-- Key Focus Areas -->
+                        <div class="grid grid-cols-2 gap-4 mt-6">
+                            <div class="flex items-center">
+                                <div class="w-2 h-2 bg-blue-500 rounded-full mr-3"></div>
+                                <span class="text-gray-300">IT Audit & Governance</span>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-2 h-2 bg-purple-500 rounded-full mr-3"></div>
+                                <span class="text-gray-300">Risk Assessment</span>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-2 h-2 bg-pink-500 rounded-full mr-3"></div>
+                                <span class="text-gray-300">Control Evaluation</span>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-2 h-2 bg-green-500 rounded-full mr-3"></div>
+                                <span class="text-gray-300">Compliance Testing</span>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-2 h-2 bg-yellow-500 rounded-full mr-3"></div>
+                                <span class="text-gray-300">Data Analytics</span>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-2 h-2 bg-indigo-500 rounded-full mr-3"></div>
+                                <span class="text-gray-300">ITGC</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="glass-card p-8 h-full">
+                        <h3 class="text-xl font-bold text-white mb-6">Education</h3>
+                        <div class="mb-6">
+                            <div class="flex items-center mb-2">
+                                <div class="w-8 h-8 bg-blue-500/20 rounded-lg flex items-center justify-center mr-3">
+                                    <i class="fas fa-graduation-cap text-blue-400"></i>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-white">Masters in Data Science</p>
+                                    <p class="text-sm text-gray-400">Open University of Kenya | 2026 - Present</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex items-center mb-2">
+                                <div class="w-8 h-8 bg-purple-500/20 rounded-lg flex items-center justify-center mr-3">
+                                    <i class="fas fa-laptop-code text-purple-400"></i>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-white">BSc Applied Computing</p>
+                                    <p class="text-sm text-gray-400">KCA University | 2020 - 2024</p>
+                                    <p class="text-xs text-gray-500 mt-1">2nd Class Upper Division | Forensics Specialization</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Experience Section -->
+        <section id="experience" class="mb-20 scroll-mt-24">
+            <h2 class="section-header">Career History</h2>
+            
+            <div class="glass-card p-8">
+                <!-- Timeline -->
+                <div class="relative">
+                    <!-- Equity Bank - Current -->
+                    <div class="timeline-item mb-8">
+                        <div class="flex flex-wrap items-start justify-between mb-2">
+                            <div>
+                                <h3 class="text-xl font-bold text-white">Relationship Operation Cash</h3>
+                                <p class="text-blue-400 font-semibold">Equity Bank</p>
+                            </div>
+                            <span class="px-4 py-1.5 bg-blue-500/20 border border-blue-500/30 rounded-full text-sm text-blue-300 font-mono">
+                                08/2025 - Present
+                            </span>
+                        </div>
+                        <ul class="space-y-3 text-gray-300 mt-4">
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mt-1 mr-3 text-sm"></i>
+                                <span>Perform Customer Due Diligence (CDD) and Know Your Customer (KYC) reviews in line with regulatory and internal audit standards.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mt-1 mr-3 text-sm"></i>
+                                <span>Act as first line of defense by monitoring transactions, identifying anomalies, and escalating fraud and operational risks.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mt-1 mr-3 text-sm"></i>
+                                <span>Maintain accurate reconciliations, audit trails, and documentation to support internal and external audit reviews.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mt-1 mr-3 text-sm"></i>
+                                <span>Collaborate with branch operations, cards, ATM issuing, and customer service teams to ensure control effectiveness.</span>
+                            </li>
+                        </ul>
+                        <div class="flex flex-wrap gap-2 mt-4">
+                            <span class="skill-badge">CDD</span>
+                            <span class="skill-badge">KYC</span>
+                            <span class="skill-badge">Transaction Monitoring</span>
+                            <span class="skill-badge">Fraud Detection</span>
+                            <span class="skill-badge">Audit Trails</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Equity Bank - Previous -->
+                    <div class="timeline-item mb-8">
+                        <div class="flex flex-wrap items-start justify-between mb-2">
+                            <div>
+                                <h3 class="text-xl font-bold text-white">Eazzy Products Merchant</h3>
+                                <p class="text-blue-400 font-semibold">Equity Bank</p>
+                            </div>
+                            <span class="px-4 py-1.5 bg-purple-500/20 border border-purple-500/30 rounded-full text-sm text-purple-300 font-mono">
+                                04/2022 - 12/2024
+                            </span>
+                        </div>
+                        <ul class="space-y-3 text-gray-300 mt-4">
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mt-1 mr-3 text-sm"></i>
+                                <span>Supported rollout and adoption of digital financial services (DFS) through customer onboarding, verification, and issue resolution.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mt-1 mr-3 text-sm"></i>
+                                <span>Monitored digital transactions to identify potential fraud patterns and system inconsistencies.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mt-1 mr-3 text-sm"></i>
+                                <span>Assisted in data collection and reporting on product usage, customer issues, and operational performance.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mt-1 mr-3 text-sm"></i>
+                                <span>Ensured adherence to data protection, confidentiality, and record-keeping standards.</span>
+                            </li>
+                        </ul>
+                        <div class="flex flex-wrap gap-2 mt-4">
+                            <span class="skill-badge">DFS</span>
+                            <span class="skill-badge">Fraud Patterns</span>
+                            <span class="skill-badge">Data Protection</span>
+                            <span class="skill-badge">Reporting</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Modern Trade Market -->
+                    <div class="timeline-item mb-8">
+                        <div class="flex flex-wrap items-start justify-between mb-2">
+                            <div>
+                                <h3 class="text-xl font-bold text-white">Technical Operations Lead</h3>
+                                <p class="text-purple-400 font-semibold">Modern Trade Market</p>
+                            </div>
+                            <span class="px-4 py-1.5 bg-pink-500/20 border border-pink-500/30 rounded-full text-sm text-pink-300 font-mono">
+                                12/2024 - 08/2025
+                            </span>
+                        </div>
+                        <ul class="space-y-3 text-gray-300 mt-4">
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mt-1 mr-3 text-sm"></i>
+                                <span>Technical Operations Lead of a digital marketplace platform, ensuring system integrity, data accuracy, and user access controls.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mt-1 mr-3 text-sm"></i>
+                                <span>Designed and maintained trackers, logs, and reports for platform performance, incidents, and risk trends.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mt-1 mr-3 text-sm"></i>
+                                <span>Analyzed large datasets to detect anomalies, misuse, and suspicious activities, supporting data-driven decision-making.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mt-1 mr-3 text-sm"></i>
+                                <span>Implemented merchant verification and onboarding controls, significantly reducing fraudulent accounts.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mt-1 mr-3 text-sm"></i>
+                                <span>Prepared management dashboards and summaries highlighting risks, performance metrics, and control effectiveness.</span>
+                            </li>
+                        </ul>
+                        <div class="flex flex-wrap gap-2 mt-4">
+                            <span class="skill-badge">System Integrity</span>
+                            <span class="skill-badge">Risk Trends</span>
+                            <span class="skill-badge">Fraud Prevention</span>
+                            <span class="skill-badge">Dashboards</span>
+                            <span class="skill-badge">Data Analytics</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Certifications Section -->
+        <section id="certifications" class="mb-20 scroll-mt-24">
+            <h2 class="section-header">Professional Certifications</h2>
+            
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Compliance, Banking & Financial Crime -->
+                <div class="glass-card p-6">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-gradient-to-br from-blue-600 to-cyan-600 rounded-xl flex items-center justify-center mr-4">
+                            <i class="fas fa-shield-alt text-white text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white">Compliance, Banking & Financial Crime</h3>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between p-3 bg-[#1e293b] rounded-lg">
+                            <span class="text-gray-300">Foundations of Banking and Credit</span>
+                            <span class="text-xs px-2 py-1 bg-blue-500/20 text-blue-300 rounded-full">Moody's</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-[#1e293b] rounded-lg">
+                            <span class="text-gray-300">Anti-Fraud Awareness Training</span>
+                            <span class="text-xs px-2 py-1 bg-blue-500/20 text-blue-300 rounded-full">Equity Bank</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-[#1e293b] rounded-lg">
+                            <span class="text-gray-300">Anti-Bribery and Corruption</span>
+                            <span class="text-xs px-2 py-1 bg-blue-500/20 text-blue-300 rounded-full">Equity Group</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-[#1e293b] rounded-lg">
+                            <span class="text-gray-300">Consumer Protection and Client Conduct</span>
+                            <span class="text-xs px-2 py-1 bg-blue-500/20 text-blue-300 rounded-full">Equity Group</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-[#1e293b] rounded-lg">
+                            <span class="text-gray-300">Bancassurance Frontline Leadership</span>
+                            <span class="text-xs px-2 py-1 bg-blue-500/20 text-blue-300 rounded-full">Shoreline Asia</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Security, Risk & IT Infrastructure -->
+                <div class="glass-card p-6">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-gradient-to-br from-purple-600 to-pink-600 rounded-xl flex items-center justify-center mr-4">
+                            <i class="fas fa-network-wired text-white text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white">Security, Risk & IT Infrastructure</h3>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between p-3 bg-[#1e293b] rounded-lg">
+                            <span class="text-gray-300">Cisco Certified Network Associate (CCNA)</span>
+                            <span class="text-xs px-2 py-1 bg-purple-500/20 text-purple-300 rounded-full">KCA University</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-[#1e293b] rounded-lg">
+                            <span class="text-gray-300">Network Security</span>
+                            <span class="text-xs px-2 py-1 bg-purple-500/20 text-purple-300 rounded-full">Cisco</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-[#1e293b] rounded-lg">
+                            <span class="text-gray-300">Handling Robbery & Theft Situations</span>
+                            <span class="text-xs px-2 py-1 bg-purple-500/20 text-purple-300 rounded-full">Equity Group</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-[#1e293b] rounded-lg">
+                            <span class="text-gray-300">Information Security Awareness</span>
+                            <span class="text-xs px-2 py-1 bg-purple-500/20 text-purple-300 rounded-full">Equity Group</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-[#1e293b] rounded-lg">
+                            <span class="text-gray-300">ISO Awareness</span>
+                            <span class="text-xs px-2 py-1 bg-purple-500/20 text-purple-300 rounded-full">Equity Group</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- AI, Analytics & Data Management -->
+                <div class="glass-card p-6">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-gradient-to-br from-green-600 to-emerald-600 rounded-xl flex items-center justify-center mr-4">
+                            <i class="fas fa-robot text-white text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white">AI, Analytics & Data Management</h3>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between p-3 bg-[#1e293b] rounded-lg">
+                            <span class="text-gray-300">Data Analytics</span>
+                            <span class="text-xs px-2 py-1 bg-green-500/20 text-green-300 rounded-full">IBM SkillsBuild</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-[#1e293b] rounded-lg">
+                            <span class="text-gray-300">Artificial Intelligence Essentials</span>
+                            <span class="text-xs px-2 py-1 bg-green-500/20 text-green-300 rounded-full">Alx Africa</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-[#1e293b] rounded-lg">
+                            <span class="text-gray-300">Generative AI for Business Transformation</span>
+                            <span class="text-xs px-2 py-1 bg-green-500/20 text-green-300 rounded-full">Skillsoft</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-[#1e293b] rounded-lg">
+                            <span class="text-gray-300">AI Ethical Challenges and Governance</span>
+                            <span class="text-xs px-2 py-1 bg-green-500/20 text-green-300 rounded-full">Skillsoft</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Professional Development -->
+                <div class="glass-card p-6">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-gradient-to-br from-orange-600 to-red-600 rounded-xl flex items-center justify-center mr-4">
+                            <i class="fas fa-tasks text-white text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white">Professional Development</h3>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between p-3 bg-[#1e293b] rounded-lg">
+                            <span class="text-gray-300">Project Management</span>
+                            <span class="text-xs px-2 py-1 bg-orange-500/20 text-orange-300 rounded-full">Google Coursera</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-[#1e293b] rounded-lg">
+                            <span class="text-gray-300">UX Design Fundamentals</span>
+                            <span class="text-xs px-2 py-1 bg-orange-500/20 text-orange-300 rounded-full">IBM SkillsBuild</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-[#1e293b] rounded-lg">
+                            <span class="text-gray-300">Customer Experience 102</span>
+                            <span class="text-xs px-2 py-1 bg-orange-500/20 text-orange-300 rounded-full">Equity Bank</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-[#1e293b] rounded-lg">
+                            <span class="text-gray-300">Fostering a Growth Mindset</span>
+                            <span class="text-xs px-2 py-1 bg-orange-500/20 text-orange-300 rounded-full">Skillsoft</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-[#1e293b] rounded-lg">
+                            <span class="text-gray-300">Leading in the Age of AI</span>
+                            <span class="text-xs px-2 py-1 bg-orange-500/20 text-orange-300 rounded-full">Skillsoft</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Skills Section -->
+        <section id="skills" class="mb-20 scroll-mt-24">
+            <h2 class="section-header">Key Skills & Competencies</h2>
+            
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- IT Audit & Governance -->
+                <div class="glass-card p-6">
+                    <div class="flex items-center mb-6">
+                        <div class="w-10 h-10 bg-blue-500/20 rounded-lg flex items-center justify-center mr-3">
+                            <i class="fas fa-clipboard-check text-blue-400"></i>
+                        </div>
+                        <h3 class="font-bold text-white">IT Audit & Governance</h3>
+                    </div>
+                    <div class="space-y-3">
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="text-gray-400">IS Audit</span>
+                                <span class="text-blue-400">90%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="text-gray-400">ITGCs</span>
+                                <span class="text-blue-400">85%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="text-gray-400">Risk Assessment</span>
+                                <span class="text-blue-400">88%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 88%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="text-gray-400">Control Evaluation</span>
+                                <span class="text-blue-400">87%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 87%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-[#334155]">
+                        <div class="flex flex-wrap gap-1">
+                            <span class="skill-badge text-xs">ISO 27000</span>
+                            <span class="skill-badge text-xs">ISO 20000</span>
+                            <span class="skill-badge text-xs">COBIT</span>
+                            <span class="skill-badge text-xs">ITIL</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Banking & Financial Systems -->
+                <div class="glass-card p-6">
+                    <div class="flex items-center mb-6">
+                        <div class="w-10 h-10 bg-green-500/20 rounded-lg flex items-center justify-center mr-3">
+                            <i class="fas fa-university text-green-400"></i>
+                        </div>
+                        <h3 class="font-bold text-white">Banking & Financial Systems</h3>
+                    </div>
+                    <div class="space-y-3">
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="text-gray-400">Core Banking</span>
+                                <span class="text-green-400">85%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="text-gray-400">Transaction Monitoring</span>
+                                <span class="text-green-400">90%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="text-gray-400">KYC/CDD</span>
+                                <span class="text-green-400">92%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 92%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-[#334155]">
+                        <div class="flex flex-wrap gap-1">
+                            <span class="skill-badge text-xs">AML</span>
+                            <span class="skill-badge text-xs">Fraud Detection</span>
+                            <span class="skill-badge text-xs">Audit Trails</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Cybersecurity & Data Privacy -->
+                <div class="glass-card p-6">
+                    <div class="flex items-center mb-6">
+                        <div class="w-10 h-10 bg-purple-500/20 rounded-lg flex items-center justify-center mr-3">
+                            <i class="fas fa-shield-alt text-purple-400"></i>
+                        </div>
+                        <h3 class="font-bold text-white">Cybersecurity & Data Privacy</h3>
+                    </div>
+                    <div class="space-y-3">
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="text-gray-400">Security Controls</span>
+                                <span class="text-purple-400">85%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="text-gray-400">Network Security</span>
+                                <span class="text-purple-400">83%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 83%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="text-gray-400">Compliance</span>
+                                <span class="text-purple-400">88%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 88%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- IT Operations & Infrastructure -->
+                <div class="glass-card p-6">
+                    <div class="flex items-center mb-6">
+                        <div class="w-10 h-10 bg-orange-500/20 rounded-lg flex items-center justify-center mr-3">
+                            <i class="fas fa-server text-orange-400"></i>
+                        </div>
+                        <h3 class="font-bold text-white">IT Operations & Infrastructure</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-badge">Networks</span>
+                        <span class="skill-badge">Servers</span>
+                        <span class="skill-badge">Cloud Computing</span>
+                        <span class="skill-badge">Unix/Linux</span>
+                        <span class="skill-badge">Windows</span>
+                        <span class="skill-badge">Oracle</span>
+                        <span class="skill-badge">SQL</span>
+                    </div>
+                </div>
+                
+                <!-- Analytical & Reporting Skills -->
+                <div class="glass-card p-6">
+                    <div class="flex items-center mb-6">
+                        <div class="w-10 h-10 bg-pink-500/20 rounded-lg flex items-center justify-center mr-3">
+                            <i class="fas fa-chart-line text-pink-400"></i>
+                        </div>
+                        <h3 class="font-bold text-white">Analytical & Reporting Skills</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-badge">Data Analysis</span>
+                        <span class="skill-badge">Problem-Solving</span>
+                        <span class="skill-badge">Report Writing</span>
+                        <span class="skill-badge">Documentation</span>
+                        <span class="skill-badge">Dashboards</span>
+                        <span class="skill-badge">SQL</span>
+                    </div>
+                </div>
+                
+                <!-- Leadership & Interpersonal Skills -->
+                <div class="glass-card p-6">
+                    <div class="flex items-center mb-6">
+                        <div class="w-10 h-10 bg-yellow-500/20 rounded-lg flex items-center justify-center mr-3">
+                            <i class="fas fa-users text-yellow-400"></i>
+                        </div>
+                        <h3 class="font-bold text-white">Leadership & Interpersonal</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-badge">Team Leadership</span>
+                        <span class="skill-badge">Stakeholder Management</span>
+                        <span class="skill-badge">Communication</span>
+                        <span class="skill-badge">Self-Driven</span>
+                        <span class="skill-badge">Collaboration</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Contact Section -->
+        <section id="contact" class="mb-20 scroll-mt-24">
+            <h2 class="section-header">Connect With Me</h2>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="glass-card p-8">
+                    <h3 class="text-2xl font-bold text-white mb-4">Let's collaborate on audit & risk analytics</h3>
+                    <p class="text-gray-400 mb-6 leading-relaxed">
+                        I'm actively seeking opportunities in <span class="text-blue-400">IT Audit, Risk Analytics, and Governance roles</span> 
+                        within financial services. Open to consulting, full-time positions, and collaborative research projects.
+                    </p>
+                    
+                    <div class="space-y-4 mb-6">
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 bg-blue-500/20 rounded-lg flex items-center justify-center mr-3">
+                                <i class="fas fa-map-marker-alt text-blue-400"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-400">Location</p>
+                                <p class="text-white font-medium">Nairobi, Kenya</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 bg-purple-500/20 rounded-lg flex items-center justify-center mr-3">
+                                <i class="fas fa-envelope text-purple-400"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-400">Email</p>
+                                <p class="text-white font-medium">johnmbithimutave@gmail.com</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 bg-green-500/20 rounded-lg flex items-center justify-center mr-3">
+                                <i class="fas fa-phone-alt text-green-400"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-400">Phone</p>
+                                <p class="text-white font-medium">+254 703 333 089</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex space-x-4">
+                        <a href="https://www.linkedin.com/in/john-mbithi-1b8223202/" target="_blank" class="w-12 h-12 bg-[#1e293b] rounded-full flex items-center justify-center hover:bg-blue-600 transition">
+                            <i class="fab fa-linkedin text-white text-xl"></i>
+                        </a>
+                        <a href="https://github.com/Jellyjones-pixel" target="_blank" class="w-12 h-12 bg-[#1e293b] rounded-full flex items-center justify-center hover:bg-gray-600 transition">
+                            <i class="fab fa-github text-white text-xl"></i>
+                        </a>
+                        <a href="https://john-mbithiportfolio.vercel.app/" target="_blank" class="w-12 h-12 bg-[#1e293b] rounded-full flex items-center justify-center hover:bg-purple-600 transition">
+                            <i class="fas fa-briefcase text-white text-xl"></i>
+                        </a>
+                        <a href="mailto:johnmbithimutave@gmail.com" class="w-12 h-12 bg-[#1e293b] rounded-full flex items-center justify-center hover:bg-red-600 transition">
+                            <i class="fas fa-envelope text-white text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="glass-card p-8">
+                    <h3 class="text-2xl font-bold text-white mb-6">Send a Message</h3>
+                    <form id="contactForm" action="https://formsubmit.co/johnmbithimutave@gmail.com" method="POST" class="space-y-5">
+                        <input type="hidden" name="_subject" value="Portfolio Contact - John Mbithi">
+                        <input type="hidden" name="_captcha" value="false">
+                        <input type="hidden" name="_template" value="table">
+                        
+                        <div>
+                            <label class="block text-gray-400 text-sm mb-2">Full Name</label>
+                            <input type="text" name="name" required class="form-input w-full" placeholder="Your name">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-gray-400 text-sm mb-2">Email Address</label>
+                            <input type="email" name="email" required class="form-input w-full" placeholder="your@email.com">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-gray-400 text-sm mb-2">Subject</label>
+                            <input type="text" name="subject" required class="form-input w-full" placeholder="IT Audit | Risk Analytics | Collaboration">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-gray-400 text-sm mb-2">Message</label>
+                            <textarea name="message" rows="4" required class="form-input w-full" placeholder="Let's connect regarding audit opportunities..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-gradient-to-r from-blue-500 to-purple-600 text-white py-3 px-6 rounded-xl font-semibold hover:opacity-90 transition shadow-lg shadow-blue-500/25">
+                            <i class="fas fa-paper-plane mr-2"></i>Send Message
+                        </button>
+                    </form>
+                    <div id="formMessage" class="mt-4"></div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Footer -->
+        <footer class="border-t border-[#334155] pt-8 mt-12">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="flex items-center space-x-2 mb-4 md:mb-0">
+                    <div class="w-8 h-8 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
+                        <span class="text-white font-bold text-sm">JM</span>
+                    </div>
+                    <span class="text-white font-semibold">John Mbithi</span>
+                    <span class="text-gray-500 text-sm ml-2">IT Audit & Risk Analytics</span>
+                </div>
+                <div class="text-gray-500 text-sm">
+                    <span class="mr-4">© 2025 All Rights Reserved</span>
+                    <span>References available on request</span>
+                </div>
+            </div>
+            <div class="text-center text-gray-600 text-xs mt-6 code-font">
+                <span class="text-blue-400">$</span> systemctl status career --active | grep "Audit & Risk"
+            </div>
+        </footer>
+    </main>
+
+    <script>
+        // Matrix Rain Effect
+        function initMatrix() {
+            const canvas = document.getElementById('matrixCanvas');
+            const ctx = canvas.getContext('2d');
+            
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            resizeCanvas();
+            
+            const chars = '01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン';
+            const fontSize = 14;
+            const columns = canvas.width / fontSize;
+            const drops = Array(Math.floor(columns)).fill(1);
+            
+            function draw() {
+                ctx.fillStyle = 'rgba(2, 6, 23, 0.04)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.fillStyle = '#0ea5e9';
+                ctx.font = fontSize + 'px monospace';
+                
+                for (let i = 0; i < drops.length; i++) {
+                    const text = chars.charAt(Math.floor(Math.random() * chars.length));
+                    ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+                    
+                    if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                        drops[i] = 0;
+                    }
+                    drops[i]++;
+                }
+            }
+            
+            setInterval(draw, 40);
+            window.addEventListener('resize', resizeCanvas);
+        }
+        
+        initMatrix();
+        
+        // Mobile Menu
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuBtn = document.getElementById('menuBtn');
+            const closeMenuBtn = document.getElementById('closeMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            
+            if (menuBtn && closeMenuBtn && mobileMenu) {
+                menuBtn.addEventListener('click', function() {
+                    mobileMenu.classList.remove('hidden');
+                    setTimeout(() => {
+                        mobileMenu.classList.add('open');
+                    }, 10);
+                });
+                
+                closeMenuBtn.addEventListener('click', function() {
+                    mobileMenu.classList.remove('open');
+                    setTimeout(() => {
+                        mobileMenu.classList.add('hidden');
+                    }, 300);
+                });
+                
+                // Close menu when clicking outside
+                document.addEventListener('click', function(event) {
+                    if (!mobileMenu.contains(event.target) && !menuBtn.contains(event.target) && !mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.remove('open');
+                        setTimeout(() => {
+                            mobileMenu.classList.add('hidden');
+                        }, 300);
+                    }
+                });
+            }
+            
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                        
+                        // Close mobile menu if open
+                        if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+                            mobileMenu.classList.remove('open');
+                            setTimeout(() => {
+                                mobileMenu.classList.add('hidden');
+                            }, 300);
+                        }
+                    }
+                });
+            });
+            
+            // Contact form handling
+            const contactForm = document.getElementById('contactForm');
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const formData = new FormData(this);
+                    
+                    fetch(this.action, {
+                        method: 'POST',
+                        body: formData
+                    })
+                    .then(response => {
+                        if (response.ok) {
+                            document.getElementById('formMessage').innerHTML = `
+                                <div class="flex items-center p-4 bg-green-500/10 border border-green-500/30 rounded-xl">
+                                    <i class="fas fa-check-circle text-green-500 mr-3 text-xl"></i>
+                                    <p class="text-green-400">Message sent successfully! I'll respond within 24 hours.</p>
+                                </div>
+                            `;
+                            this.reset();
+                        } else {
+                            throw new Error('Form submission failed');
+                        }
+                    })
+                    .catch(error => {
+                        document.getElementById('formMessage').innerHTML = `
+                            <div class="flex items-center p-4 bg-red-500/10 border border-red-500/30 rounded-xl">
+                                <i class="fas fa-exclamation-circle text-red-500 mr-3 text-xl"></i>
+                                <p class="text-red-400">Error sending message. Please try email directly.</p>
+                            </div>
+                        `;
+                    });
+                });
+            }
+            
+            // Animate progress bars on scroll
+            const progressBars = document.querySelectorAll('.progress-fill');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const width = entry.target.style.width;
+                        entry.target.style.width = '0%';
+                        setTimeout(() => {
+                            entry.target.style.width = width;
+                        }, 100);
+                    }
+                });
+            }, { threshold: 0.5 });
+            
+            progressBars.forEach(bar => observer.observe(bar));
+        });
+    </script>
+</body>
+</html>
